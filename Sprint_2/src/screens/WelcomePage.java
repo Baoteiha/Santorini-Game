@@ -25,7 +25,7 @@ public class WelcomePage extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 if (e.getSource() == button){
                     dispose();
-                    SetUpPage setUpPage = new SetUpPage();
+                    SetUpPage setUpPage = new SetUpPage(width,height);
                     setUpPage.setVisible(true);
                 };
             }
