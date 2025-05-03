@@ -9,6 +9,11 @@ public class Floor {
         this.hasDome = false;
     }
 
-    public int getLevel() { return level; }
-    public boolean getHasDome() { return hasDome; }
+    public int getLevel() {
+        return level;
+    }
+
+    public boolean getHasDome() {
+        return hasDome;
+    }
 }

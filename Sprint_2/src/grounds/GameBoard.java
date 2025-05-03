@@ -29,7 +29,6 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
     private JLabel godCardImageLabel;
 
 
-
     public GameBoard(BoardConfiguration boardConfiguration, Game game) {
         this.boardConfiguration = boardConfiguration;
         setTitle("Santorini Game Board");
@@ -146,7 +145,7 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
                 selectedWorker = null;
                 highlightMoves.clear();
                 currentStep = Step.SELECT_WORKER;
-                if (game.checkWinner(this )|| currentPlayer.getGodCard().onWinCheck(game, currentPlayer)){
+                if (game.checkWinner(this) || currentPlayer.getGodCard().onWinCheck(game, currentPlayer)) {
                     EndScreen endScreen = new EndScreen(this.currentPlayer);
                     endScreen.setVisible(true);
                     dispose();
@@ -164,7 +163,7 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
                 updateSidePanelInfo();
                 highlightMoves.clear();
                 Square excludedSquare = currentPlayer.getGodCard().beforeBuild(game, currentPlayer);
-                List<Square > neighboringSquares = square.getNeighboringSquares(this);
+                List<Square> neighboringSquares = square.getNeighboringSquares(this);
 
                 if (excludedSquare != null) {
                     neighboringSquares.remove(excludedSquare);
@@ -259,7 +258,7 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
     @Override
     public void onPlayerChanged(Player newPlayer) {
         this.currentPlayer = newPlayer;
-        if (currentPhase != Phase.SETUP){
+        if (currentPhase != Phase.SETUP) {
             currentPlayer.getGodCard().setUsing(promptUseGodAbility(currentPlayer.getGodCard().getName()));
         }
         updateSidePanelInfo();

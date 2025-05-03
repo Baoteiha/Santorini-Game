@@ -9,11 +9,9 @@ import grounds.BoardConfiguration;
 import grounds.GameBoard;
 import grounds.Square;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Random;
 
 public class Game {
     private Player currentPlayer;
@@ -33,7 +31,7 @@ public class Game {
         listener.onPlayerChanged(this.currentPlayer);
     }
 
-    private void setUpGodCollection(){
+    private void setUpGodCollection() {
         availableGodCards.add(new ArtemisCard());
         availableGodCards.add(new DemeterCard());
     }
@@ -60,20 +58,20 @@ public class Game {
     public boolean checkWinner(GameBoard gameBoard) {
         List<Square> squares = new ArrayList<>();
         for (Worker worker : currentPlayer.getWorkers()) {
-            if (worker.getSquare() != null){
+            if (worker.getSquare() != null) {
                 List<Square> neighboringSquares = worker.getSquare().getNeighboringSquares(gameBoard);
                 for (Square neighbor : neighboringSquares) {
                     if (worker.canMoveTo(neighbor)) {
                         squares.add(neighbor);
                     }
                 }
-                if (worker.getSquare().getLevel() == 3){
+                if (worker.getSquare().getLevel() == 3) {
                     this.winner = currentPlayer;
                     return true;
                 }
             }
         }
-        if (squares.isEmpty()){
+        if (squares.isEmpty()) {
             this.winner = getNextPlayer();
             return true;
         }
@@ -128,6 +126,7 @@ public class Game {
 
     public interface onEventChangeListener {
         void onPhaseChanged(Phase newPhase);
+
         void onPlayerChanged(Player newPlayer);
     }
 }

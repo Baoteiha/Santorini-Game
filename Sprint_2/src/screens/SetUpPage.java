@@ -12,8 +12,8 @@ public class SetUpPage extends JFrame {
         this.setTitle("Santorini");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
-        this.setSize(width,height);
-        ImageIcon image  = new ImageIcon(Objects.requireNonNull(getClass().getResource("/img/Santorini_logo.png")));
+        this.setSize(width, height);
+        ImageIcon image = new ImageIcon(Objects.requireNonNull(getClass().getResource("/img/Santorini_logo.png")));
         this.setIconImage(image.getImage());
         this.setLayout(new BorderLayout());
 

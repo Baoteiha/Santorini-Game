@@ -1,7 +1,6 @@
 package entities;
 
 import abilities.GodCard;
-import game.Game;
 import grounds.Square;
 
 import java.util.ArrayList;
@@ -28,8 +27,14 @@ public class Player {
     public void addWorker(Worker worker) {
         this.workers.add(worker);
     }
-    public String getName() { return name; }
-    public List<Worker> getWorkers() { return workers; }
+
+    public String getName() {
+        return name;
+    }
+
+    public List<Worker> getWorkers() {
+        return workers;
+    }
 
     public GodCard getGodCard() {
         return godCard;

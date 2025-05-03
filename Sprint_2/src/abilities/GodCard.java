@@ -10,7 +10,7 @@ public abstract class GodCard {
     private String image;
     protected boolean using;
 
-    public GodCard (String name, String description, String image) {
+    public GodCard(String name, String description, String image) {
         this.name = name;
         this.description = description;
         this.image = image;
@@ -37,8 +37,12 @@ public abstract class GodCard {
     }
 
     public abstract Square beforeMove(Game game, Player player);
+
     public abstract boolean afterMove(Square choosenSquare);
+
     public abstract Square beforeBuild(Game game, Player player);
+
     public abstract boolean afterBuild(Square choosenSquare);
+
     public abstract boolean onWinCheck(Game game, Player player);
 }

@@ -4,8 +4,8 @@ import entities.Player;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.TimerTask;
 import java.util.Timer;
+import java.util.TimerTask;
 
 public class EndScreen extends JFrame {
     public EndScreen(Player winner) {

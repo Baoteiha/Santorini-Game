@@ -29,7 +29,9 @@ public class Square {
         return y;
     }
 
-    public Worker getWorker() { return worker; }
+    public Worker getWorker() {
+        return worker;
+    }
 
     public void setWorker(Worker w) {
         this.worker = w;
@@ -70,7 +72,7 @@ public class Square {
         return neighbors;
     }
 
-    public int getLevel(){
+    public int getLevel() {
         return floors.size();
     }
 }

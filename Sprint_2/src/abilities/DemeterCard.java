@@ -5,11 +5,11 @@ import game.Game;
 import grounds.Square;
 
 
-public class DemeterCard extends GodCard{
+public class DemeterCard extends GodCard {
     private Square lastBuildSquare;
 
     public DemeterCard() {
-        super("Demeter","Your Worker may build one additional time, but not on the same space", "/img/Demeter_Card.png");
+        super("Demeter", "Your Worker may build one additional time, but not on the same space", "/img/Demeter_Card.png");
     }
 
     @Override
@@ -29,7 +29,7 @@ public class DemeterCard extends GodCard{
 
     @Override
     public boolean afterBuild(Square choosenSquare) {
-        if (!this.isUsing()){
+        if (!this.isUsing()) {
             return true;
         }
         if (lastBuildSquare == null) {

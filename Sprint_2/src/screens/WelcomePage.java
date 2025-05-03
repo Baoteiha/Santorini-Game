@@ -7,7 +7,7 @@ import java.awt.event.ActionListener;
 import java.util.Objects;
 
 public class WelcomePage extends JFrame {
-    private final ImageIcon image  = new ImageIcon(Objects.requireNonNull(getClass().getResource("/img/Santorini_logo.png")));
+    private final ImageIcon image = new ImageIcon(Objects.requireNonNull(getClass().getResource("/img/Santorini_logo.png")));
 
     public WelcomePage(int width, int height) {
         setTitle("Santorini - Welcome");
@@ -15,7 +15,7 @@ public class WelcomePage extends JFrame {
         setConfig();
         addBackground();
         JButton button = new JButton("Start Game");
-        button.setBounds((width - 200)/ 2, height - 150, 200, 50);
+        button.setBounds((width - 200) / 2, height - 150, 200, 50);
         button.setFocusable(false);
         button.setBackground(Color.lightGray);
         button.setVerticalTextPosition(JButton.CENTER);
@@ -23,11 +23,12 @@ public class WelcomePage extends JFrame {
         button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if (e.getSource() == button){
+                if (e.getSource() == button) {
                     dispose();
-                    SetUpPage setUpPage = new SetUpPage(width,height);
+                    SetUpPage setUpPage = new SetUpPage(width, height);
                     setUpPage.setVisible(true);
-                };
+                }
+                ;
             }
         });
         add(button);
@@ -44,7 +45,7 @@ public class WelcomePage extends JFrame {
         add(welcomeLabel);
     }
 
-    public void setConfig(){
+    public void setConfig() {
         this.setResizable(false);
         this.setIconImage(image.getImage());
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
