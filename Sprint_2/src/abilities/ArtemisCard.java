@@ -1,34 +1,43 @@
 package abilities;
 import entities.Player;
 import game.Game;
+import grounds.Square;
 
 public class ArtemisCard extends GodCard {
+    private Square startingSquare;
+
     public ArtemisCard() {
-        super("Artemis","Your Worker may move one additional time, but not back to its initial space");
+        super("Artemis","Your Worker may move one additional time, but not back to its initial space", "/img/Artemis_Card.png");
     }
 
     @Override
-    public void beforeMove(Game game, Player player) {
-
+    public Square beforeMove(Game game, Player player) {
+        return this.startingSquare;
     }
 
     @Override
-    public void afterMove(Game game, Player player) {
-
+    public boolean afterMove(Square choosenSquare) {
+        if (startingSquare == null ) {
+            this.startingSquare = choosenSquare;
+            return false;
+        } else {
+            this.startingSquare = null;
+            return true;
+        }
     }
 
     @Override
-    public void beforeBuild(Game game, Player player) {
-
+    public Square beforeBuild(Game game, Player player) {
+        return null;
     }
 
     @Override
-    public void afterBuild(Game game, Player player) {
-
+    public boolean afterBuild(Square choosenSquare) {
+        return true;
     }
 
     @Override
-    public void onWinCheck(Game game, Player player) {
-
+    public boolean onWinCheck(Game game, Player player) {
+        return false;
     }
 }

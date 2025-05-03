@@ -2,6 +2,7 @@ package entities;
 
 import abilities.GodCard;
 import game.Game;
+import grounds.Square;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,6 +11,14 @@ public class Player {
     private String name;
     private List<Worker> workers;
     private GodCard godCard;
+
+    private boolean canBuildAgain = false;
+    private boolean canMoveAgain = false;
+
+    private Square lastBuildSquare;
+    private Square startingSquare;
+    private Worker selectedWorker;
+
 
     public Player(String name) {
         this.name = name;
@@ -21,4 +30,36 @@ public class Player {
     }
     public String getName() { return name; }
     public List<Worker> getWorkers() { return workers; }
+
+    public GodCard getGodCard() {
+        return godCard;
+    }
+
+    public void setGodCard(GodCard godCard) {
+        this.godCard = godCard;
+    }
+
+    public Square getLastBuildSquare() {
+        return lastBuildSquare;
+    }
+
+    public void setLastBuildSquare(Square lastBuildSquare) {
+        this.lastBuildSquare = lastBuildSquare;
+    }
+
+    public Square getStartingSquare() {
+        return startingSquare;
+    }
+
+    public void setStartingSquare(Square startingSquare) {
+        this.startingSquare = startingSquare;
+    }
+
+    public Worker getSelectedWorker() {
+        return selectedWorker;
+    }
+
+    public void setSelectedWorker(Worker selectedWorker) {
+        this.selectedWorker = selectedWorker;
+    }
 }

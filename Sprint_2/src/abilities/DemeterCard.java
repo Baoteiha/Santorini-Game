@@ -2,35 +2,44 @@ package abilities;
 
 import entities.Player;
 import game.Game;
+import grounds.Square;
 
 
 public class DemeterCard extends GodCard{
+    private Square lastBuildSquare;
+
     public DemeterCard() {
-        super("Demeter","Your Worker may build one additional time, but not on the same space");
+        super("Demeter","Your Worker may build one additional time, but not on the same space", "/img/Demeter_Card.png");
     }
 
     @Override
-    public void beforeMove(Game game, Player player) {
-
+    public Square beforeMove(Game game, Player player) {
+        return null;
     }
 
     @Override
-    public void afterMove(Game game, Player player) {
-
+    public boolean afterMove(Square choosenSquare) {
+        return true;
     }
 
     @Override
-    public void beforeBuild(Game game, Player player) {
-
+    public Square beforeBuild(Game game, Player player) {
+        return lastBuildSquare;
     }
 
     @Override
-    public void afterBuild(Game game, Player player) {
-
+    public boolean afterBuild(Square choosenSquare) {
+        if (lastBuildSquare == null) {
+            this.lastBuildSquare = choosenSquare;
+            return false;
+        } else {
+            this.lastBuildSquare = null;
+            return true;
+        }
     }
 
     @Override
-    public void onWinCheck(Game game, Player player) {
-
+    public boolean onWinCheck(Game game, Player player) {
+        return false;
     }
 }

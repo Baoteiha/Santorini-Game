@@ -9,6 +9,7 @@ import screens.EndScreen;
 import javax.swing.*;
 import java.awt.*;
 import java.util.*;
+import java.util.List;
 
 public class GameBoard extends JFrame implements Game.onEventChangeListener {
     private Map<Point, Square> squareMap;
@@ -25,6 +26,7 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
     private JLabel currentPhaseLabel;
     private JLabel actionLabel;
     private Game game;
+    private JLabel godCardImageLabel;
 
 
 
@@ -65,9 +67,11 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
         selectedWorkerLabel = new JLabel("Selected Worker: None");
         currentPhaseLabel = new JLabel("Phase: SETUP");
         actionLabel = new JLabel("Action: None");
+        godCardImageLabel = new JLabel();
+
 
         Font labelFont = new Font("Serif", Font.BOLD, 16);
-        for (JLabel label : Arrays.asList(infoLabel, currentPlayerLabel, selectedWorkerLabel, currentPhaseLabel, actionLabel)) {
+        for (JLabel label : Arrays.asList(infoLabel, currentPlayerLabel, selectedWorkerLabel, currentPhaseLabel, actionLabel, godCardImageLabel)) {
             label.setFont(labelFont);
             label.setAlignmentX(Component.CENTER_ALIGNMENT);
             sidePanel.add(label);
@@ -97,11 +101,6 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
         if (actionComplete) {
             System.out.println(actionComplete);
             game.onPlayerActionComplete();
-            if (game.checkWinner()){
-                EndScreen endScreen = new EndScreen(this.currentPlayer);
-                endScreen.setVisible(true);
-                dispose();
-            }
         }
     }
 
@@ -126,7 +125,12 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
                 selectedWorker = square.getWorker();
                 updateSidePanelInfo();
                 highlightMoves.clear();
-                for (Square neighbor : square.getNeighboringSquares(this)) {
+                Square excludedSquare = currentPlayer.getGodCard().beforeMove(game, currentPlayer);
+                List<Square> neighboringSquare = square.getNeighboringSquares(this);
+                if (excludedSquare != null) {
+                    neighboringSquare.remove(excludedSquare);
+                }
+                for (Square neighbor : neighboringSquare) {
                     if (selectedWorker.canMoveTo(neighbor)) {
                         highlightMoves.add(new Point(neighbor.getX(), neighbor.getY()));
                     }
@@ -142,12 +146,12 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
                 selectedWorker = null;
                 highlightMoves.clear();
                 currentStep = Step.SELECT_WORKER;
-                return true;
-            } else {
-                selectedWorker = null;
-                highlightMoves.clear();
-                currentStep = Step.SELECT_WORKER;
-                updateSidePanelInfo();
+                if (game.checkWinner(this )|| currentPlayer.getGodCard().onWinCheck(game, currentPlayer)){
+                    EndScreen endScreen = new EndScreen(this.currentPlayer);
+                    endScreen.setVisible(true);
+                    dispose();
+                }
+                return currentPlayer.getGodCard().afterMove(oldSquare);
             }
         }
         return false;
@@ -159,7 +163,13 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
                 selectedWorker = square.getWorker();
                 updateSidePanelInfo();
                 highlightMoves.clear();
-                for (Square neighbor : square.getNeighboringSquares(this)) {
+                Square excludedSquare = currentPlayer.getGodCard().beforeBuild(game, currentPlayer);
+                List<Square > neighboringSquares = square.getNeighboringSquares(this);
+
+                if (excludedSquare != null) {
+                    neighboringSquares.remove(excludedSquare);
+                }
+                for (Square neighbor : neighboringSquares) {
                     if (selectedWorker.canBuild(neighbor)) {
                         highlightMoves.add(new Point(neighbor.getX(), neighbor.getY()));
                     }
@@ -173,12 +183,7 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
                 selectedWorker = null;
                 highlightMoves.clear();
                 currentStep = Step.SELECT_WORKER;
-                return true;
-            } else {
-                selectedWorker = null;
-                highlightMoves.clear();
-                currentStep = Step.SELECT_WORKER;
-                updateSidePanelInfo();
+                return currentPlayer.getGodCard().afterBuild(square);
             }
         }
         return false;
@@ -231,6 +236,18 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
         selectedWorkerLabel.setText("Selected Worker: " + workerText);
         currentPhaseLabel.setText("Phase: " + phaseText);
         actionLabel.setText("Action: " + actionText);
+
+        if (currentPlayer != null && currentPlayer.getGodCard() != null) {
+            ImageIcon godIcon = new ImageIcon(Objects.requireNonNull(getClass().getResource(currentPlayer.getGodCard().getImage())));
+            Image scaledImage = godIcon.getImage().getScaledInstance(150, 150, Image.SCALE_SMOOTH);
+            ImageIcon resizedIcon = new ImageIcon(scaledImage);
+
+            godCardImageLabel.setIcon(resizedIcon);
+            godCardImageLabel.setText(null);
+        } else {
+            godCardImageLabel.setIcon(null);
+            godCardImageLabel.setText("No GodCard");
+        }
     }
 
     @Override
