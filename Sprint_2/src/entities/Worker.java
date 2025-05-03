@@ -5,25 +5,45 @@ import grounds.Square;
 public class Worker {
     private int id;
     private Player owner;
-    private int x;
-    private int y;
+    private Square square;
+    private String image;
 
-    public Worker(Player owner, int id) {
+    public Worker(Player owner, int id, String image) {
         this.owner = owner;
         this.id = id;
+        this.image = image;
     }
 
     public void build(Square square) {
-        if (!square.getIsOccupied() && !square.hasDome()) {
-            square.addFloor();
-            System.out.println("Worker " + id + " built on " + square.getName());
-        }
+        square.addFloor();
     }
 
     public void moveTo(Square square) {
-        if (!square.getIsOccupied()) {
-            square.setWorker(this);
-            System.out.println("Worker " + id + " moved to " + square.getName());
-        }
+        square.setWorker(this);
+        this.square = square;
+    }
+
+    public boolean canMoveTo(Square square) {
+        return !square.getIsOccupied() && !square.hasDome() && (square.getLevel() - 1 <= this.square.getLevel());
+    }
+
+    public boolean canBuild(Square square) {
+        return !square.getIsOccupied() && !square.hasDome();
+    }
+
+    public int getID() {
+        return id;
+    }
+
+    public Player getOwner() {
+        return owner;
+    }
+
+    public Square getSquare() {
+        return square;
+    }
+
+    public String getImage() {
+        return image;
     }
 }

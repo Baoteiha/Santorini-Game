@@ -21,6 +21,14 @@ public class Square {
         return "Square (" + x + ", " + y + ")";
     }
 
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
     public Worker getWorker() { return worker; }
 
     public void setWorker(Worker w) {
@@ -36,21 +44,23 @@ public class Square {
     }
 
     public void addFloor() {
-        if (floors.size() < 3) {
+        if (floors.size() < 4) {
             floors.add(new Floor(floors.size() + 1));
-        } else if (!hasDome) {
+        }
+
+        if (floors.size() == 4) {
             hasDome = true;
         }
     }
 
-    public List<Square> getNeighboringSquares(int row, int col, GameBoard gameBoard) {
+    public List<Square> getNeighboringSquares(GameBoard gameBoard) {
         List<Square> neighbors = new ArrayList<>();
         int[] dx = {-1, -1, -1, 0, 0, 1, 1, 1};
         int[] dy = {-1, 0, 1, -1, 1, -1, 0, 1};
 
         for (int i = 0; i < dx.length; i++) {
-            int newRow = row + dx[i];
-            int newCol = col + dy[i];
+            int newRow = x + dx[i];
+            int newCol = y + dy[i];
 
             Point neighborPoint = new Point(newRow, newCol);
             if (gameBoard.getSquareMap().containsKey(neighborPoint)) {
@@ -58,5 +68,9 @@ public class Square {
             }
         }
         return neighbors;
+    }
+
+    public int getLevel(){
+        return floors.size();
     }
 }

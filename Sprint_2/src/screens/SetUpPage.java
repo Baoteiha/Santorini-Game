@@ -54,7 +54,7 @@ public class SetUpPage extends JFrame {
         JLabel playerLabel = new JLabel("Select number of players:");
         playerLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        String[] playerOptions = {"2 Players", "3 Players", "4 Players"};
+        String[] playerOptions = {"2 Players"};
         JComboBox<String> playerDropdown = new JComboBox<>(playerOptions);
         playerDropdown.setMaximumSize(new Dimension(200, 30));
         playerDropdown.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -104,7 +104,5 @@ public class SetUpPage extends JFrame {
         add(westPanel, BorderLayout.WEST);
         add(eastPanel, BorderLayout.EAST);
         add(centerPanel, BorderLayout.CENTER);
-
-
     }
 }

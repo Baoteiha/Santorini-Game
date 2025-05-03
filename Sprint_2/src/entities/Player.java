@@ -3,6 +3,7 @@ package entities;
 import abilities.GodCard;
 import game.Game;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Player {
@@ -12,11 +13,12 @@ public class Player {
 
     public Player(String name) {
         this.name = name;
+        this.workers = new ArrayList<>();
     }
 
+    public void addWorker(Worker worker) {
+        this.workers.add(worker);
+    }
     public String getName() { return name; }
-    public List<Worker> getWorkers(int id) { return workers; }
-    public void playTurn(Game game) {
-
-    }
+    public List<Worker> getWorkers() { return workers; }
 }
