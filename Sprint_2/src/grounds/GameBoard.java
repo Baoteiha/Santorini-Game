@@ -8,6 +8,8 @@ import screens.EndScreen;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.*;
 import java.util.List;
 
@@ -49,7 +51,12 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
                 cellButton.setPreferredSize(new Dimension(80, 80));
                 int finalRow = row;
                 int finalCol = col;
-                cellButton.addActionListener(e -> handleCellClick(finalRow, finalCol));
+                cellButton.addMouseListener(new MouseAdapter() {
+                    @Override
+                    public void mouseClicked(MouseEvent e) {
+                        handleCellClick(finalRow, finalCol);
+                    }
+                });
 
                 gridPanel.add(cellButton);
             }
@@ -199,7 +206,7 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
                 if (highlightMoves.contains(new Point(row, col))) {
                     cellButton.setBackground(Color.GREEN);
                 } else if (square.getIsOccupied()) {
-                    cellButton.setIcon(new ImageIcon(Objects.requireNonNull(getClass().getResource(square.getWorker().getImage()))));
+                    cellButton.setIcon(new CircleIcon(square.getWorker().getOwner().getColor(), 30));
                     cellButton.setBackground(Color.WHITE);
                 } else if (square.hasDome()) {
                     cellButton.setBackground(Color.DARK_GRAY);
@@ -235,18 +242,6 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
         selectedWorkerLabel.setText("Selected Worker: " + workerText);
         currentPhaseLabel.setText("Phase: " + phaseText);
         actionLabel.setText("Action: " + actionText);
-
-        if (currentPlayer != null && currentPlayer.getGodCard() != null) {
-            ImageIcon godIcon = new ImageIcon(Objects.requireNonNull(getClass().getResource(currentPlayer.getGodCard().getImage())));
-            Image scaledImage = godIcon.getImage().getScaledInstance(150, 150, Image.SCALE_SMOOTH);
-            ImageIcon resizedIcon = new ImageIcon(scaledImage);
-
-            godCardImageLabel.setIcon(resizedIcon);
-            godCardImageLabel.setText(null);
-        } else {
-            godCardImageLabel.setIcon(null);
-            godCardImageLabel.setText("No GodCard");
-        }
     }
 
     @Override

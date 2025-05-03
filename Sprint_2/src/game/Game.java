@@ -9,6 +9,7 @@ import grounds.BoardConfiguration;
 import grounds.GameBoard;
 import grounds.Square;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -37,8 +38,11 @@ public class Game {
     }
 
     private void initializePlayers(int noOfPlayers) {
+        List<Color> colors = new ArrayList<>();
+        colors.add(Color.BLUE);
+        colors.add(Color.RED);
         for (int i = 0; i < noOfPlayers; i++) {
-            players.add(new Player("Player " + (i + 1)));
+            players.add(new Player("Player " + (i + 1), colors.get(i)));
         }
         Collections.shuffle(availableGodCards);
 

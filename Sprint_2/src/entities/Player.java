@@ -3,6 +3,7 @@ package entities;
 import abilities.GodCard;
 import grounds.Square;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,6 +11,7 @@ public class Player {
     private String name;
     private List<Worker> workers;
     private GodCard godCard;
+    private Color color;
 
     private boolean canBuildAgain = false;
     private boolean canMoveAgain = false;
@@ -19,9 +21,10 @@ public class Player {
     private Worker selectedWorker;
 
 
-    public Player(String name) {
+    public Player(String name, Color color) {
         this.name = name;
         this.workers = new ArrayList<>();
+        this.color = color;
     }
 
     public void addWorker(Worker worker) {
@@ -66,5 +69,9 @@ public class Player {
 
     public void setSelectedWorker(Worker selectedWorker) {
         this.selectedWorker = selectedWorker;
+    }
+
+    public Color getColor() {
+        return color;
     }
 }
