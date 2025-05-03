@@ -17,6 +17,9 @@ public class ArtemisCard extends GodCard {
 
     @Override
     public boolean afterMove(Square choosenSquare) {
+        if (!this.isUsing()){
+            return true;
+        }
         if (startingSquare == null ) {
             this.startingSquare = choosenSquare;
             return false;

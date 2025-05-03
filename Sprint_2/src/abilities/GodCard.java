@@ -8,6 +8,7 @@ public abstract class GodCard {
     private String name;
     private String description;
     private String image;
+    protected boolean using;
 
     public GodCard (String name, String description, String image) {
         this.name = name;
@@ -25,6 +26,14 @@ public abstract class GodCard {
 
     public String getImage() {
         return image;
+    }
+
+    public boolean isUsing() {
+        return using;
+    }
+
+    public void setUsing(boolean using) {
+        this.using = using;
     }
 
     public abstract Square beforeMove(Game game, Player player);

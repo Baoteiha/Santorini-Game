@@ -113,6 +113,7 @@ public class Game {
                 listener.onPlayerChanged(currentPlayer);
             } else {
                 nextPlayer();
+                listener.onPlayerChanged(currentPlayer);
             }
         } else if (currentPhase == Phase.MOVE) {
             currentPhase = Phase.BUILD;
@@ -121,15 +122,12 @@ public class Game {
             currentPhase = Phase.MOVE;
             nextPlayer();
             listener.onPhaseChanged(currentPhase);
+            listener.onPlayerChanged(currentPlayer);
         }
-        listener.onPlayerChanged(currentPlayer);
     }
 
     public interface onEventChangeListener {
         void onPhaseChanged(Phase newPhase);
         void onPlayerChanged(Player newPlayer);
     }
-
-
-
 }

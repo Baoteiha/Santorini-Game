@@ -29,6 +29,9 @@ public class DemeterCard extends GodCard{
 
     @Override
     public boolean afterBuild(Square choosenSquare) {
+        if (!this.isUsing()){
+            return true;
+        }
         if (lastBuildSquare == null) {
             this.lastBuildSquare = choosenSquare;
             return false;

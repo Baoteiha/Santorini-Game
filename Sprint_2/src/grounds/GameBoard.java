@@ -259,7 +259,19 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
     @Override
     public void onPlayerChanged(Player newPlayer) {
         this.currentPlayer = newPlayer;
+        if (currentPhase != Phase.SETUP){
+            currentPlayer.getGodCard().setUsing(promptUseGodAbility(currentPlayer.getGodCard().getName()));
+        }
         updateSidePanelInfo();
 
+    }
+
+    private boolean promptUseGodAbility(String abilityName) {
+        int result = JOptionPane.showConfirmDialog(
+                this,
+                "Do you want to use your " + abilityName + " ability?",
+                "God Power Activation",
+                JOptionPane.YES_NO_OPTION);
+        return result == JOptionPane.YES_OPTION;
     }
 }
