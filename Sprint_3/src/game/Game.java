@@ -3,6 +3,7 @@ package game;
 import abilities.ArtemisCard;
 import abilities.DemeterCard;
 import abilities.GodCard;
+import abilities.ZeusCard;
 import entities.Player;
 import entities.Worker;
 import grounds.BoardConfiguration;
@@ -19,7 +20,6 @@ public class Game {
     private Player currentPlayer;
     private List<Player> players = new ArrayList<Player>();
     private Player winner;
-    private Worker selectedWorker;
     private onEventChangeListener listener;
     private PhaseManager phaseManager;
     private TurnManager turnManager;
@@ -42,6 +42,7 @@ public class Game {
     private void setUpGodCollection() {
         availableGodCards.add(new ArtemisCard());
         availableGodCards.add(new DemeterCard());
+        availableGodCards.add(new ZeusCard());
     }
 
     private void initializePlayers(int noOfPlayers) {
@@ -116,14 +117,6 @@ public class Game {
 
     public void setCurrentStep(Step step) {
         phaseManager.setCurrentStep(step);
-    }
-
-    public Worker getSelectedWorker() {
-        return selectedWorker;
-    }
-
-    public void setSelectedWorker(Worker worker) {
-        this.selectedWorker = worker;
     }
 
     public interface onEventChangeListener {

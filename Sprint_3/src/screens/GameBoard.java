@@ -142,10 +142,9 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
 
     public void updateSidePanelInfo() {
         String playerText = game.getCurrentPlayer() != null ? game.getCurrentPlayer().getName() : "None";
-        String workerText = game.getSelectedWorker() != null ? "Worker " + game.getSelectedWorker().getID() : "None";
+        String workerText = game.getCurrentPlayer().getSelectedWorker() != null ? "Worker " + game.getCurrentPlayer().getSelectedWorker().getID() : "None";
         String phaseText = game.getCurrentPhase() != null ? game.getCurrentPhase().name() : "SETUP";
         String actionText = game.getCurrentStep() != null ? game.getCurrentStep().name() : "None";
-
         currentPlayerLabel.setText("Current Player: " + playerText);
         selectedWorkerLabel.setText("Selected Worker: " + workerText);
         currentPhaseLabel.setText("Phase: " + phaseText);

@@ -57,7 +57,7 @@ public class PhaseManager {
         Player currentPlayer = game.getCurrentPlayer();
         if (currentStep == Step.SELECT_WORKER) {
             if (square.getIsOccupied() && square.getWorker().getOwner() == currentPlayer) {
-                game.setSelectedWorker(square.getWorker());
+                currentPlayer.setSelectedWorker(square.getWorker());
                 highlightMoves.clear();
                 Square excludedSquare = currentPlayer.getGodCard().beforeMove(game, currentPlayer);
                 List<Square> neighboringSquare = square.getNeighboringSquares(gameBoard);
@@ -65,7 +65,7 @@ public class PhaseManager {
                     neighboringSquare.remove(excludedSquare);
                 }
                 for (Square neighbor : neighboringSquare) {
-                    if (game.getSelectedWorker().canMoveTo(neighbor)) {
+                    if (currentPlayer.getSelectedWorker().canMoveTo(neighbor)) {
                         highlightMoves.add(new Point(neighbor.getX(), neighbor.getY()));
                     }
                 }
@@ -75,17 +75,17 @@ public class PhaseManager {
             }
         } else if (currentStep == Step.CHOOSE_ACTION) {
             if (highlightMoves.contains(new Point(square.getX(), square.getY()))) {
-                Square oldSquare = game.getSelectedWorker().getSquare();
+                Square oldSquare = currentPlayer.getSelectedWorker().getSquare();
                 oldSquare.setWorker(null);
-                game.getSelectedWorker().moveTo(square);
-                game.setSelectedWorker(null);
-                highlightMoves.clear();
-                setCurrentStep(Step.SELECT_WORKER);
+                currentPlayer.getSelectedWorker().moveTo(square);
                 if (game.checkWinner(gameBoard) || currentPlayer.getGodCard().onWinCheck(game, currentPlayer)) {
                     EndScreen endScreen = new EndScreen(game.getWinner());
                     endScreen.setVisible(true);
                     gameBoard.dispose();
                 }
+                currentPlayer.setSelectedWorker(null);
+                highlightMoves.clear();
+                setCurrentStep(Step.SELECT_WORKER);
                 gameBoard.updateSidePanelInfo();
                 return currentPlayer.getGodCard().afterMove(oldSquare);
             }
@@ -97,16 +97,16 @@ public class PhaseManager {
         Player currentPlayer = game.getCurrentPlayer();
         if (currentStep == Step.SELECT_WORKER) {
             if (square.getIsOccupied() && square.getWorker().getOwner() == currentPlayer) {
-                game.setSelectedWorker(square.getWorker());
+                currentPlayer.setSelectedWorker(square.getWorker());
                 highlightMoves.clear();
                 Square excludedSquare = currentPlayer.getGodCard().beforeBuild(game, currentPlayer);
                 List<Square> neighboringSquares = square.getNeighboringSquares(gameBoard);
-
+                neighboringSquares.add(square);
                 if (excludedSquare != null) {
                     neighboringSquares.remove(excludedSquare);
                 }
                 for (Square neighbor : neighboringSquares) {
-                    if (game.getSelectedWorker().canBuild(neighbor)) {
+                    if (currentPlayer.getSelectedWorker().canBuild(neighbor)) {
                         highlightMoves.add(new Point(neighbor.getX(), neighbor.getY()));
                     }
                 }
@@ -116,8 +116,8 @@ public class PhaseManager {
             }
         } else if (currentStep == Step.CHOOSE_ACTION) {
             if (!square.hasDome() && highlightMoves.contains(new Point(square.getX(), square.getY()))) {
-                game.getSelectedWorker().build(square);
-                game.setSelectedWorker(null);
+                currentPlayer.getSelectedWorker().build(square);
+                currentPlayer.setSelectedWorker(null);
                 resetSelection(game);
                 setCurrentStep(Step.SELECT_WORKER);
                 gameBoard.updateSidePanelInfo();
@@ -132,7 +132,7 @@ public class PhaseManager {
     }
 
     public void resetSelection(Game game) {
-        game.setSelectedWorker(null);
+        game.getCurrentPlayer().setSelectedWorker(null);
         highlightMoves.clear();
     }
 
