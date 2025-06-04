@@ -1,0 +1,156 @@
+package game;
+
+import entities.Player;
+import entities.Worker;
+import screens.GameBoard;
+import grounds.Square;
+import grounds.Step;
+import screens.EndScreen;
+
+import java.awt.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+public class PhaseManager {
+    private final GameBoard gameBoard;
+    private final Set<Point> highlightMoves;
+    private Phase currentPhase;
+    private Step currentStep;
+
+    public PhaseManager(GameBoard gameBoard) {
+        this.gameBoard = gameBoard;
+        this.highlightMoves = new HashSet<>();
+        this.currentPhase = Phase.SETUP;
+        this.currentStep = Step.SELECT_WORKER;
+    }
+
+    public boolean handlePhase(Game game, Square square) {
+        switch (currentPhase) {
+            case SETUP:
+                return handleSetupPhase(game, square);
+            case MOVE:
+                return handleMovePhase(game, square);
+            case BUILD:
+                return handleBuildPhase(game, square);
+            default:
+                return false;
+        }
+    }
+
+    private boolean handleSetupPhase(Game game, Square square) {
+        Player currentPlayer = game.getCurrentPlayer();
+        int placedWorkersCount = 0;
+        for (Worker worker : currentPlayer.getWorkers()) {
+            if (!square.getIsOccupied() && worker.getSquare() == null) {
+                worker.moveTo(square);
+                placedWorkersCount++;
+            } else if (worker.getSquare() != null) {
+                placedWorkersCount++;
+            }
+        }
+
+        return placedWorkersCount == currentPlayer.getWorkers().size();
+    }
+
+    private boolean handleMovePhase(Game game, Square square) {
+        Player currentPlayer = game.getCurrentPlayer();
+        if (currentStep == Step.SELECT_WORKER) {
+            if (square.getIsOccupied() && square.getWorker().getOwner() == currentPlayer) {
+                game.setSelectedWorker(square.getWorker());
+                highlightMoves.clear();
+                Square excludedSquare = currentPlayer.getGodCard().beforeMove(game, currentPlayer);
+                List<Square> neighboringSquare = square.getNeighboringSquares(gameBoard);
+                if (excludedSquare != null) {
+                    neighboringSquare.remove(excludedSquare);
+                }
+                for (Square neighbor : neighboringSquare) {
+                    if (game.getSelectedWorker().canMoveTo(neighbor)) {
+                        highlightMoves.add(new Point(neighbor.getX(), neighbor.getY()));
+                    }
+                }
+                setCurrentStep(Step.CHOOSE_ACTION);
+                gameBoard.updateSidePanelInfo();
+                return false;
+            }
+        } else if (currentStep == Step.CHOOSE_ACTION) {
+            if (highlightMoves.contains(new Point(square.getX(), square.getY()))) {
+                Square oldSquare = game.getSelectedWorker().getSquare();
+                oldSquare.setWorker(null);
+                game.getSelectedWorker().moveTo(square);
+                game.setSelectedWorker(null);
+                highlightMoves.clear();
+                setCurrentStep(Step.SELECT_WORKER);
+                if (game.checkWinner(gameBoard) || currentPlayer.getGodCard().onWinCheck(game, currentPlayer)) {
+                    EndScreen endScreen = new EndScreen(game.getWinner());
+                    endScreen.setVisible(true);
+                    gameBoard.dispose();
+                }
+                gameBoard.updateSidePanelInfo();
+                return currentPlayer.getGodCard().afterMove(oldSquare);
+            }
+        }
+        return false;
+    }
+
+    private boolean handleBuildPhase(Game game, Square square) {
+        Player currentPlayer = game.getCurrentPlayer();
+        if (currentStep == Step.SELECT_WORKER) {
+            if (square.getIsOccupied() && square.getWorker().getOwner() == currentPlayer) {
+                game.setSelectedWorker(square.getWorker());
+                highlightMoves.clear();
+                Square excludedSquare = currentPlayer.getGodCard().beforeBuild(game, currentPlayer);
+                List<Square> neighboringSquares = square.getNeighboringSquares(gameBoard);
+
+                if (excludedSquare != null) {
+                    neighboringSquares.remove(excludedSquare);
+                }
+                for (Square neighbor : neighboringSquares) {
+                    if (game.getSelectedWorker().canBuild(neighbor)) {
+                        highlightMoves.add(new Point(neighbor.getX(), neighbor.getY()));
+                    }
+                }
+                setCurrentStep(Step.CHOOSE_ACTION);
+                gameBoard.updateSidePanelInfo();
+                return false;
+            }
+        } else if (currentStep == Step.CHOOSE_ACTION) {
+            if (!square.hasDome() && highlightMoves.contains(new Point(square.getX(), square.getY()))) {
+                game.getSelectedWorker().build(square);
+                game.setSelectedWorker(null);
+                resetSelection(game);
+                setCurrentStep(Step.SELECT_WORKER);
+                gameBoard.updateSidePanelInfo();
+                return currentPlayer.getGodCard().afterBuild(square);
+            }
+        }
+        return false;
+    }
+
+    public Set<Point> getHighlightMoves() {
+        return highlightMoves;
+    }
+
+    public void resetSelection(Game game) {
+        game.setSelectedWorker(null);
+        highlightMoves.clear();
+    }
+
+    public Phase getCurrentPhase() {
+        return currentPhase;
+    }
+
+    public void setCurrentPhase(Phase phase) {
+        this.currentPhase = phase;
+    }
+
+    public Step getCurrentStep() {
+        return currentStep;
+    }
+
+    public void setCurrentStep(Step step) {
+        this.currentStep = step;
+    }
+}
+
+

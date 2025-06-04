@@ -1,0 +1,192 @@
+package screens;
+
+import entities.Player;
+import game.Game;
+import game.Phase;
+import game.PhaseManager;
+import game.TurnManager;
+import grounds.BoardConfiguration;
+import grounds.CircleIcon;
+import grounds.Square;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.*;
+
+public class GameBoard extends JFrame implements Game.onEventChangeListener {
+    private Map<Point, Square> squareMap;
+    private BoardConfiguration boardConfiguration;
+    private JPanel gridPanel;
+    private JLabel infoLabel;
+    private JLabel currentPlayerLabel;
+    private JLabel selectedWorkerLabel;
+    private JLabel currentPhaseLabel;
+    private JLabel actionLabel;
+    private JLabel godCardImageLabel;
+    private PhaseManager phaseManager;
+    private TurnManager turnManager;
+    private Game game;
+
+    public GameBoard(BoardConfiguration boardConfiguration, Game game) {
+        this.boardConfiguration = boardConfiguration;
+        this.game = game;
+        setTitle("Santorini Game Board");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(1000, 800);
+        setLocationRelativeTo(null);
+        setLayout(new BorderLayout());
+
+        squareMap = new HashMap<>();
+        gridPanel = new JPanel(new GridLayout(boardConfiguration.getValue(), boardConfiguration.getValue()));
+        for (int row = 0; row < boardConfiguration.getValue(); row++) {
+            for (int col = 0; col < boardConfiguration.getValue(); col++) {
+                Square square = new Square(row, col);
+                squareMap.put(new Point(row, col), square);
+                JButton cellButton = new JButton();
+                cellButton.setBackground(Color.WHITE);
+                cellButton.setPreferredSize(new Dimension(80, 80));
+                int finalRow = row;
+                int finalCol = col;
+                cellButton.addMouseListener(new MouseAdapter() {
+                    @Override
+                    public void mouseClicked(MouseEvent e) {
+                        handleCellClick(finalRow, finalCol);
+                    }
+                });
+
+                gridPanel.add(cellButton);
+            }
+        }
+
+        JPanel sidePanel = new JPanel();
+        sidePanel.setPreferredSize(new Dimension(250, 800));
+        sidePanel.setLayout(new BoxLayout(sidePanel, BoxLayout.Y_AXIS));
+        sidePanel.setBackground(new Color(0xDDEEFF));
+
+        infoLabel = new JLabel("Game Info");
+        currentPlayerLabel = new JLabel("Current Player: None");
+        selectedWorkerLabel = new JLabel("Selected Worker: None");
+        currentPhaseLabel = new JLabel("Phase: SETUP");
+        actionLabel = new JLabel("Action: None");
+        godCardImageLabel = new JLabel();
+        godCardImageLabel.setHorizontalAlignment(JLabel.CENTER);
+        godCardImageLabel.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
+
+        Font labelFont = new Font("Serif", Font.BOLD, 16);
+        for (JLabel label : Arrays.asList(infoLabel, currentPlayerLabel, selectedWorkerLabel, currentPhaseLabel, actionLabel)) {
+            label.setFont(labelFont);
+            label.setAlignmentX(Component.CENTER_ALIGNMENT);
+            sidePanel.add(label);
+        }
+
+        sidePanel.add(Box.createVerticalStrut(20));
+        sidePanel.add(new JSeparator());
+        sidePanel.add(Box.createVerticalStrut(20));
+
+        godCardImageLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        sidePanel.add(godCardImageLabel);
+
+        add(gridPanel, BorderLayout.CENTER);
+        add(sidePanel, BorderLayout.EAST);
+        setVisible(true);
+    }
+
+    private void handleCellClick(int row, int col) {
+        Square clickedSquare = squareMap.get(new Point(row, col));
+        if (clickedSquare == null) return;
+
+        boolean actionComplete = phaseManager.handlePhase(game, clickedSquare);
+        drawBoard();
+        if (actionComplete) {
+            turnManager.handleActionCompletion(game);
+        }
+    }
+
+    public void drawBoard() {
+        gridPanel.removeAll();
+        for (int row = 0; row < boardConfiguration.getValue(); row++) {
+            for (int col = 0; col < boardConfiguration.getValue(); col++) {
+                Square square = squareMap.get(new Point(row, col));
+                JButton cellButton = new JButton();
+
+                if (phaseManager.getHighlightMoves().contains(new Point(row, col))) {
+                    cellButton.setBackground(Color.GREEN);
+                } else if (square.getIsOccupied()) {
+                    cellButton.setIcon(new CircleIcon(square.getWorker().getOwner().getColor(), 30));
+                    cellButton.setBackground(Color.WHITE);
+                } else if (square.hasDome()) {
+                    cellButton.setBackground(Color.DARK_GRAY);
+                } else {
+                    cellButton.setBackground(Color.WHITE);
+                }
+
+                cellButton.setText(String.valueOf(square.getLevel()));
+
+                cellButton.setPreferredSize(new Dimension(80, 80));
+                int finalRow = row;
+                int finalCol = col;
+
+                cellButton.addActionListener(e -> handleCellClick(finalRow, finalCol));
+                gridPanel.add(cellButton);
+            }
+        }
+        gridPanel.revalidate();
+        gridPanel.repaint();
+    }
+
+    public Map<Point, Square> getSquareMap() {
+        return squareMap;
+    }
+
+    public void updateSidePanelInfo() {
+        String playerText = game.getCurrentPlayer() != null ? game.getCurrentPlayer().getName() : "None";
+        String workerText = game.getSelectedWorker() != null ? "Worker " + game.getSelectedWorker().getID() : "None";
+        String phaseText = game.getCurrentPhase() != null ? game.getCurrentPhase().name() : "SETUP";
+        String actionText = game.getCurrentStep() != null ? game.getCurrentStep().name() : "None";
+
+        currentPlayerLabel.setText("Current Player: " + playerText);
+        selectedWorkerLabel.setText("Selected Worker: " + workerText);
+        currentPhaseLabel.setText("Phase: " + phaseText);
+        actionLabel.setText("Action: " + actionText);
+
+        if (game.getCurrentPlayer() != null && game.getCurrentPlayer().getGodCard() != null) {
+            String godImagePath = game.getCurrentPlayer().getGodCard().getImage();
+            ImageIcon originalIcon = new ImageIcon(Objects.requireNonNull(getClass().getResource(godImagePath)));
+            
+            int originalWidth = originalIcon.getIconWidth();
+            int originalHeight = originalIcon.getIconHeight();
+            
+            double scale = Math.min(230.0 / originalWidth, 1.0);
+            
+            int scaledWidth = (int)(originalWidth * scale);
+            int scaledHeight = (int)(originalHeight * scale);
+            
+            Image scaledImage = originalIcon.getImage().getScaledInstance(scaledWidth, scaledHeight, Image.SCALE_SMOOTH);
+            godCardImageLabel.setIcon(new ImageIcon(scaledImage));
+            godCardImageLabel.setPreferredSize(new Dimension(scaledWidth, scaledHeight));
+        } else {
+            godCardImageLabel.setIcon(null);
+        }
+    }
+
+    @Override
+    public void onPhaseChanged(Phase newPhase) {
+        updateSidePanelInfo();
+    }
+
+    @Override
+    public void onPlayerChanged(Player newPlayer) {
+        turnManager.promptGodAbility(game);
+        updateSidePanelInfo();
+    }
+
+    public void setPhaseManager(PhaseManager phaseManager) {
+        this.phaseManager = phaseManager;
+    }
+
+    public void setTurnManager(TurnManager turnManager) {
+        this.turnManager = turnManager;
+    }
+}
