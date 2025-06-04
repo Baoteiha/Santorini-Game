@@ -2,6 +2,8 @@ package entities;
 
 import grounds.Square;
 
+import java.util.Objects;
+
 public class Worker {
     private int id;
     private Player owner;
@@ -28,7 +30,7 @@ public class Worker {
     }
 
     public boolean canBuild(Square square) {
-        return !square.getIsOccupied() && !square.hasDome();
+        return (!square.getIsOccupied() || (square.getWorker() == this && Objects.equals(this.owner.getGodCard().getName(), "Zeus") && this.owner.getGodCard().isUsing())) && !square.hasDome();
     }
 
     public int getID() {
