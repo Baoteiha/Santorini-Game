@@ -18,7 +18,7 @@ public class DemeterCard extends GodCard {
     }
 
     @Override
-    public boolean afterMove(Square choosenSquare) {
+    public boolean afterMove(Square choosenSquare, Square previousSquare) {
         return true;
     }
 
@@ -43,6 +43,6 @@ public class DemeterCard extends GodCard {
 
     @Override
     public boolean onWinCheck(Game game, Player player) {
-        return false;
+        return true;
     }
 }

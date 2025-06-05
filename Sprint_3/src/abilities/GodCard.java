@@ -38,7 +38,7 @@ public abstract class GodCard {
 
     public abstract Square beforeMove(Game game, Player player);
 
-    public abstract boolean afterMove(Square choosenSquare);
+    public abstract boolean afterMove(Square choosenSquare, Square previousSquare);
 
     public abstract Square beforeBuild(Game game, Player player);
 

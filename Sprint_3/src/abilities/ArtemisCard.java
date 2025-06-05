@@ -17,12 +17,12 @@ public class ArtemisCard extends GodCard {
     }
 
     @Override
-    public boolean afterMove(Square choosenSquare) {
+    public boolean afterMove(Square choosenSquare, Square previousSquare) {
         if (!this.isUsing()) {
             return true;
         }
         if (startingSquare == null) {
-            this.startingSquare = choosenSquare;
+            this.startingSquare = previousSquare;
             return false;
         } else {
             this.startingSquare = null;
@@ -42,6 +42,6 @@ public class ArtemisCard extends GodCard {
 
     @Override
     public boolean onWinCheck(Game game, Player player) {
-        return false;
+        return true;
     }
 }
