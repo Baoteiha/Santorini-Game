@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class TimerManager {
-    private static final int INITIAL_TIME = 1 * 60;
+    private static final int INITIAL_TIME = 15 * 60;
     private final Map<Player, Integer> playerTimers;
     private final GameBoard gameBoard;
     private Timer activeTimer;
