@@ -9,6 +9,7 @@ import game.TimerManager;
 import grounds.BoardConfiguration;
 import grounds.CircleIcon;
 import grounds.Square;
+import grounds.SquareType;
 
 import javax.swing.*;
 import java.awt.*;
@@ -46,7 +47,7 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
         gridPanel = new JPanel(new GridLayout(boardConfiguration.getValue(), boardConfiguration.getValue()));
         for (int row = 0; row < boardConfiguration.getValue(); row++) {
             for (int col = 0; col < boardConfiguration.getValue(); col++) {
-                Square square = new Square(row, col);
+                Square square = new Square(row, col, SquareType.NORMAL);
                 squareMap.put(new Point(row, col), square);
                 JButton cellButton = new JButton();
                 cellButton.setBackground(Color.WHITE);

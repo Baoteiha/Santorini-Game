@@ -9,11 +9,15 @@ public class Worker {
     private Player owner;
     private Square square;
     private String image;
+    private boolean disabled;
+    private int disabledCounter;
+    private int disabledTime;
 
     public Worker(Player owner, int id, String image) {
         this.owner = owner;
         this.id = id;
         this.image = image;
+        this.disabled = false;
     }
 
     public void build(Square square) {
@@ -47,5 +51,16 @@ public class Worker {
 
     public String getImage() {
         return image;
+    }
+
+    public void setDisabled(boolean disabled) {
+        this.disabled = disabled;
+    }
+
+    public void increaseDisabledCounter() {
+        this.disabledCounter++;
+        if (this.disabledCounter == this.disabledTime) {
+            this.setDisabled(false);
+        }
     }
 }

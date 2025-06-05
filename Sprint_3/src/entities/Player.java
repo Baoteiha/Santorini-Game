@@ -74,4 +74,11 @@ public class Player {
     public Color getColor() {
         return color;
     }
+
+    public void removeWorker(Worker worker) {
+        this.workers.remove(worker);
+        if (selectedWorker == worker) {
+            selectedWorker = null;
+        }
+    }
 }

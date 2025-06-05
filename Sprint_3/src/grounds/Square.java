@@ -12,10 +12,12 @@ public class Square {
     private boolean hasDome;
     private int x, y;
     private Worker worker;
+    private SquareType squareType;
 
-    public Square(int x, int y) {
+    public Square(int x, int y, SquareType squareType) {
         this.x = x;
         this.y = y;
+        this.squareType = squareType;
     }
 
     public String getName() {
@@ -54,6 +56,14 @@ public class Square {
         if (floors.size() == 4) {
             hasDome = true;
         }
+    }
+
+    public SquareType getSquareType() {
+        return squareType;
+    }
+
+    public void setSquareType(SquareType squareType) {
+        this.squareType = squareType;
     }
 
     public List<Square> getNeighboringSquares(GameBoard gameBoard) {
