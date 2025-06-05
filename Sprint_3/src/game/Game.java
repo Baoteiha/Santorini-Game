@@ -75,7 +75,7 @@ public class Game {
                         squares.add(neighbor);
                     }
                 }
-                if (worker.getSquare().getLevel() == 3 && worker.getOwner().getGodCard().onWinCheck(this,worker.getOwner())) {
+                if (worker.getSquare().getLevel() == 3 && worker.getOwner().getGodCard().onWinCheck(this,worker.getOwner(), worker)) {
                     this.winner = currentPlayer;
                     return true;
                 }

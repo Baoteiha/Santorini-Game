@@ -1,6 +1,7 @@
 package abilities;
 
 import entities.Player;
+import entities.Worker;
 import game.Game;
 import grounds.Square;
 
@@ -42,7 +43,7 @@ public class DemeterCard extends GodCard {
     }
 
     @Override
-    public boolean onWinCheck(Game game, Player player) {
+    public boolean onWinCheck(Game game, Player player, Worker worker) {
         return true;
     }
 }

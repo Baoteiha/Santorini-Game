@@ -1,6 +1,7 @@
 package abilities;
 
 import entities.Player;
+import entities.Worker;
 import game.Game;
 import grounds.Square;
 
@@ -44,5 +45,5 @@ public abstract class GodCard {
 
     public abstract boolean afterBuild(Square choosenSquare);
 
-    public abstract boolean onWinCheck(Game game, Player player);
+    public abstract boolean onWinCheck(Game game, Player player, Worker worker);
 }
