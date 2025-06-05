@@ -141,16 +141,25 @@ public class PhaseManager {
         return currentPhase;
     }
 
-    public void setCurrentPhase(Phase phase) {
-        this.currentPhase = phase;
+    public void setCurrentPhase(Phase currentPhase) {
+        this.currentPhase = currentPhase;
     }
 
     public Step getCurrentStep() {
         return currentStep;
     }
 
-    public void setCurrentStep(Step step) {
-        this.currentStep = step;
+    public void setCurrentStep(Step currentStep) {
+        this.currentStep = currentStep;
+    }
+
+    public void handleUndoSelection(Game game) {
+        if (game.getCurrentPhase() != Phase.SETUP && 
+            currentStep == Step.CHOOSE_ACTION) {
+            resetSelection(game);
+            setCurrentStep(Step.SELECT_WORKER);
+            gameBoard.updateSidePanelInfo();
+        }
     }
 }
 

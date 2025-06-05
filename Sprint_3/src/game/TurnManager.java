@@ -1,6 +1,7 @@
 package game;
 
 import entities.Player;
+import entities.Worker;
 import screens.EndScreen;
 import screens.GameBoard;
 
@@ -35,6 +36,14 @@ public class TurnManager {
     public void advanceToNextPlayer(Game game) {
         int currentIndex = players.indexOf(game.getCurrentPlayer());
         Player nextPlayer = players.get((currentIndex + 1) % players.size());
+        
+        // Update disabled rounds counter for all workers of the current player
+        for (Worker worker : game.getCurrentPlayer().getWorkers()) {
+            if (worker.isDisabled()) {
+                worker.decrementDisabledRounds();
+            }
+        }
+
         game.setCurrentPlayer(nextPlayer);
         if (game.checkWinner(gameBoard) && game.getCurrentPhase() != Phase.SETUP) {
             EndScreen endScreen = new EndScreen(game.getWinner());

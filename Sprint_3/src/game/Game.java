@@ -44,7 +44,7 @@ public class Game {
         gameBoard.setPhaseManager(this.phaseManager);
         gameBoard.setTurnManager(this.turnManager);
         gameBoard.setTimerManager(this.timerManager);
-        
+        gameBoard.drawBoard();
         // Start timer for the first player
         this.timerManager.startTimer(this.currentPlayer);
         
