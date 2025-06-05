@@ -5,6 +5,7 @@ import game.Game;
 import game.Phase;
 import game.PhaseManager;
 import game.TurnManager;
+import game.TimerManager;
 import grounds.BoardConfiguration;
 import grounds.CircleIcon;
 import grounds.Square;
@@ -25,13 +26,16 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
     private JLabel currentPhaseLabel;
     private JLabel actionLabel;
     private JLabel godCardImageLabel;
+    private Map<Player, JLabel> playerTimerLabels;
     private PhaseManager phaseManager;
     private TurnManager turnManager;
+    private TimerManager timerManager;
     private Game game;
 
     public GameBoard(BoardConfiguration boardConfiguration, Game game) {
         this.boardConfiguration = boardConfiguration;
         this.game = game;
+        this.playerTimerLabels = new HashMap<>();
         setTitle("Santorini Game Board");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1000, 800);
@@ -79,6 +83,24 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
             label.setFont(labelFont);
             label.setAlignmentX(Component.CENTER_ALIGNMENT);
             sidePanel.add(label);
+        }
+
+        // Add timer labels for each player
+        sidePanel.add(Box.createVerticalStrut(20));
+        sidePanel.add(new JSeparator());
+        sidePanel.add(Box.createVerticalStrut(20));
+
+        JLabel timersTitle = new JLabel("Player Timers");
+        timersTitle.setFont(labelFont);
+        timersTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+        sidePanel.add(timersTitle);
+
+        for (Player player : game.getPlayers()) {
+            JLabel timerLabel = new JLabel(player.getName() + ": 15:00");
+            timerLabel.setFont(labelFont);
+            timerLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+            playerTimerLabels.put(player, timerLabel);
+            sidePanel.add(timerLabel);
         }
 
         sidePanel.add(Box.createVerticalStrut(20));
@@ -170,6 +192,15 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
         }
     }
 
+    public void updateTimerDisplay() {
+        for (Player player : game.getPlayers()) {
+            JLabel timerLabel = playerTimerLabels.get(player);
+            if (timerLabel != null) {
+                timerLabel.setText(player.getName() + ": " + timerManager.getFormattedTime(player));
+            }
+        }
+    }
+
     @Override
     public void onPhaseChanged(Phase newPhase) {
         updateSidePanelInfo();
@@ -177,6 +208,9 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
 
     @Override
     public void onPlayerChanged(Player newPlayer) {
+        if (newPlayer != null) {
+            timerManager.switchTimer(newPlayer);
+        }
         turnManager.promptGodAbility(game);
         updateSidePanelInfo();
     }
@@ -187,5 +221,9 @@ public class GameBoard extends JFrame implements Game.onEventChangeListener {
 
     public void setTurnManager(TurnManager turnManager) {
         this.turnManager = turnManager;
+    }
+
+    public void setTimerManager(TimerManager timerManager) {
+        this.timerManager = timerManager;
     }
 }

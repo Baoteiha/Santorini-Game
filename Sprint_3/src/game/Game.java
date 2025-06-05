@@ -23,6 +23,7 @@ public class Game {
     private onEventChangeListener listener;
     private PhaseManager phaseManager;
     private TurnManager turnManager;
+    private TimerManager timerManager;
     List<GodCard> availableGodCards = new ArrayList<>();
 
     public Game(int players, BoardConfiguration boardConfiguration) {
@@ -33,8 +34,20 @@ public class Game {
         this.listener = gameBoard;
         this.phaseManager = new PhaseManager(gameBoard);
         this.turnManager = new TurnManager(gameBoard, this.players);
+        this.timerManager = new TimerManager(gameBoard);
+        
+        // Initialize timers for all players
+        for (Player player : this.players) {
+            this.timerManager.initializePlayerTimer(player);
+        }
+        
         gameBoard.setPhaseManager(this.phaseManager);
         gameBoard.setTurnManager(this.turnManager);
+        gameBoard.setTimerManager(this.timerManager);
+        
+        // Start timer for the first player
+        this.timerManager.startTimer(this.currentPlayer);
+        
         listener.onPhaseChanged(this.phaseManager.getCurrentPhase());
         listener.onPlayerChanged(this.currentPlayer);
     }
@@ -99,7 +112,9 @@ public class Game {
 
     public void setCurrentPlayer(Player player) {
         this.currentPlayer = player;
-        listener.onPlayerChanged(player);
+        if (listener != null) {
+            listener.onPlayerChanged(player);
+        }
     }
 
     public Phase getCurrentPhase() {
@@ -126,5 +141,9 @@ public class Game {
 
     public Player getWinner() {
         return winner;
+    }
+
+    public void setWinner(Player winner) {
+        this.winner = winner;
     }
 }
