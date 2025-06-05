@@ -78,7 +78,7 @@ public class PhaseManager {
                 Square oldSquare = currentPlayer.getSelectedWorker().getSquare();
                 oldSquare.setWorker(null);
                 currentPlayer.getSelectedWorker().moveTo(square);
-                if (game.checkWinner(gameBoard) || currentPlayer.getGodCard().onWinCheck(game, currentPlayer)) {
+                if (game.checkWinner(gameBoard)) {
                     EndScreen endScreen = new EndScreen(game.getWinner());
                     endScreen.setVisible(true);
                     gameBoard.dispose();
@@ -87,7 +87,7 @@ public class PhaseManager {
                 highlightMoves.clear();
                 setCurrentStep(Step.SELECT_WORKER);
                 gameBoard.updateSidePanelInfo();
-                return currentPlayer.getGodCard().afterMove(oldSquare);
+                return currentPlayer.getGodCard().afterMove(square, oldSquare);
             }
         }
         return false;
